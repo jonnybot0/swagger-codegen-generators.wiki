@@ -35,7 +35,7 @@ Most of the logic for code generation is present in `DefaultCodegenConfig` class
 - `fromModel`: To create codegen models objects to be rendered later in templates.
 - `fromProperty`: To create codegen property.
 - `fromParameter`: To create codegen parameter.
-- `getSchemaType`: This important to define types related to a language. It used to be overrided most of the cases.
+- `getSchemaType`: This important to define types related to a language. It uses to be overrided most of the cases.
 - `processOpts`: To handle any additional option or configuration for code generation.
 
 
