@@ -17,12 +17,12 @@ We are asked to override `getName`, `getDefaultTemplateDir`, `getHelp` and `getT
 
 To generate code we need to work with templates (currently supported engines: Handlebars and mustaches) and codegen pojos.
 
-###Templates
+### Templates
 Templates are placed at:
 - `src/main/resources/handlerbars` - for handlebars templates. So `getDefaultTemplateDir` will point to `"src/main/resources/handlerbars/javascript"`, in our example.
 - `src/main/resources/mustache` - for mustache templates.
 
-###Codegen Pojos
+### Codegen Pojos
 - CodegenModel: represents an OpenAPI schema located at: components/schemas
 - CodegenProperty: represents a schema as property inside a model.
 - CodegenParameter: represents parameter schema or a request body schema prenset in a operation.
