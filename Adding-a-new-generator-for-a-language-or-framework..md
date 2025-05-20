@@ -1,4 +1,5 @@
-I'm going to take the `JavascriptClientCodegen` generator as example. I'm assuming that developer is familiar with handlebars and/or mustaches templates.
+I'm going to take the `JavascriptClientCodegen` generator as example. 
+I'm assuming that developer is familiar with handlebars and/or [mustaches templates](https://mustache.github.io/).
 
 So, the first step is create a class and extend it from `DefaultCodegenConfig`
 
@@ -15,7 +16,7 @@ We are asked to override `getName`, `getDefaultTemplateDir`, `getHelp` and `getT
 
 
 
-To generate code we need to work with templates (currently supported engines: Handlebars and mustaches) and codegen pojos.
+To generate code, we need to work with templates (currently supported engines: Handlebars and mustaches) and codegen pojos.
 
 ### Templates
 Templates are placed at:
@@ -24,13 +25,14 @@ Templates are placed at:
 
 ### Codegen Pojos
 - CodegenModel: represents an OpenAPI schema located at: components/schemas
-- CodegenProperty: represents a schema as property inside a model.
+- CodegenProperty: represents a schema as a property inside a model.
 - CodegenParameter: represents parameter schema or a request body schema prenset in a operation.
 - CodegenOperation: represents an OpenAPI operation.
 
 These pojos are used in templates such as `api.mustache` and `models.mustache` to render any data configured on them.
 
-Most of the logic for code generation is present in `DefaultCodegenConfig` class. However to apply a specific behave most of the generators used to override their methods. Some key methods are listed next:
+Most of the logic for code generation is present in `DefaultCodegenConfig` class. However, to apply a specific behaviour,
+most of the generators override methods from that base class. Some key methods include:
 
 - `fromModel`: To create codegen models objects to be rendered later in templates.
 - `fromProperty`: To create codegen property.
@@ -55,5 +57,5 @@ apiTemplateFiles.put("api.mustache", ".js");
 Another key step is to add the new generator class to: `modules/swagger-codegen/src/main/resources/META-INF/services/io.swagger.codegen.CodegenConfig`
 
 
-To see full implementation of this i recommend to check this [PR for javascript generator](https://github.com/swagger-api/swagger-codegen-generators/pull/451).
+To see full implementation of this, check out this [PR for a javascript generator](https://github.com/swagger-api/swagger-codegen-generators/pull/451).
 
